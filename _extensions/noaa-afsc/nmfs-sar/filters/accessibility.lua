@@ -5,7 +5,7 @@
 --    PDF/UA-1 compliance. In HTML, strips the non-standard `alt` attribute from
 --    `<span>` so MathJax v4 handles speech and Braille cleanly.
 -- 2. Language metadata on Spans and Divs in Typst:
---      [Phoca vitulina]{lang="la"}   ->  #text(lang: "la")[Phoca vitulina]
+--      [Pakicetus inachus]{lang="la"} -> #text(lang: "la")[Pakicetus inachus]
 --      ::: {lang="es"} ... :::        ->  #[#set text(lang: "es") ... ]
 --    Pandoc's Typst writer drops `lang` attributes on spans/divs; propagating
 --    them preserves screen-reader pronunciation and hyphenation in Tagged PDFs.

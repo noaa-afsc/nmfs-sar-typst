@@ -7,7 +7,7 @@ A Quarto multi-format and brand extension for **NOAA Fisheries (NMFS) Marine Mam
 - **Authoritative NMFS Branding (`brand.yml`)**: Official color palettes and horizontal/corner logos sourced from `nmfs-opensci/NOAA-NMFS-Brand-Resources`, mapped to WCAG 2.1 AA/AAA semantic roles (`body-text` `#181818`, `heading` `#003087`, `caption` `#00559B`, `muted` `#44545F`, `link` `#056FB7`), paired with `STIX Two Text` body copy and `Source Sans 3` headings and tabular-numeral tables.
 - **Typst / PDF format (`nmfs-sar-typst`)**: Dedicated cover page with upper-left NOAA Fisheries corner graphic, right-aligned running SAR header and `Page X of Y` footer, `jml-preprint`-aligned title/subtitle/author/affiliation/corresponding-author block, publication & render dates, `New Computer Modern` + `New Computer Modern Math`, booktabs tables in `Source Sans 3`, left-aligned captions, optional Lists of Figures/Tables (`lof: true`, `lot: true`), and optional artifact-tagged margin line numbers (`line-numbers: true`).
 - **Website-Compatible HTML format (`nmfs-sar-html`)**: Works seamlessly both inside multi-stock **Quarto websites** (`project: type: website`, navbar with upper-left NOAA Fisheries logo, `#TOC`, alternate PDF download links) and as standalone HTML documents (upper-left NOAA logo header), featuring ragged-right prose and captions, accessible ORCID badges (`aria-label`), semantic `<ol>` affiliations, MathJax v4 STIX2 configuration, and Quarto 1.11 two-tone keyboard focus rings.
-- **Accessibility & Scientific Filters (`filters/accessibility.lua`, `filters/caption-style.lua`)**: Inline/unnumbered math `alt` support (`[$...$]{alt="..."}`), Typst `{lang="..."}` propagation (e.g., for taxonomic binomials like `[Phoca vitulina]{lang="la"}`), HTML `gt` table `id`/`headers` sanitization (WCAG 2.0 A 1.3.1), and toggleable full/hybrid caption colors (`color-captions: true|false`).
+- **Accessibility & Scientific Filters (`filters/accessibility.lua`, `filters/caption-style.lua`)**: Inline/unnumbered math `alt` support (`[$...$]{alt="..."}`), Typst `{lang="..."}` propagation (e.g., for taxonomic binomials like `[Pakicetus inachus]{lang="la"}`), HTML `gt` table `id`/`headers` sanitization (WCAG 2.0 A 1.3.1), and toggleable full/hybrid caption colors (`color-captions: true|false`).
 - **Backwards-Compatible Alias (`nmfs-sar-pdf-typst`)**: Existing SAR projects referencing `format: nmfs-sar-pdf-typst` continue rendering with v2 styling without breaking changes.
 
 ## Requirements
@@ -74,15 +74,15 @@ Then configure each stock `.qmd` to render both HTML (website page) and Typst PD
 
 ```yaml
 ---
-title: "Harbor Seal (_Phoca vitulina_): Aleutian Islands Stock"
-subtitle: "Marine Mammal Stock Assessment Report"
+title: "Pakicetus (_Pakicetus inachus_): Eastern Tethys Stock"
+subtitle: "Marine Mammal Stock Assessment Report — Fictional Demonstration Template"
 date: today
 publication-date: "2050-09-15"
-nmfs-region: "Alaska"
+nmfs-region: "Tethys"
 sar-year: 2050
-common-name: "Harbor Seal"
-genus-species: "Phoca vitulina"
-stock-name: "Aleutian Islands Stock"
+common-name: "Pakicetus"
+genus-species: "Pakicetus inachus"
+stock-name: "Eastern Tethys Stock"
 format:
   nmfs-sar-html: default
   nmfs-sar-typst:

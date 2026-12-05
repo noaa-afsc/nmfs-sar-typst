@@ -1,28 +1,176 @@
 [
   {
-    "id": "london2024",
+    "id": "cooper2009",
     "type": "article-journal",
-    "title": "Trends in harbor seal abundance across Alaska ecosystems",
+    "title": "New middle Eocene archaeocetes (Cetacea: Mammalia) from the Kuldana Formation of northern Pakistan",
     "author": [
       {
-        "family": "London",
-        "given": "Josh M."
+        "family": "Cooper",
+        "given": "Lisa N."
       },
       {
-        "family": "McClintock",
-        "given": "Brett T."
+        "family": "Thewissen",
+        "given": "J. G. M."
+      },
+      {
+        "family": "Hussain",
+        "given": "S. Taseer"
       }
     ],
     "issued": {
       "date-parts": [
-        [2024]
+        [
+          2009
+        ]
       ]
     },
-    "container-title": "Marine Mammal Science",
-    "volume": "40",
-    "issue": "2",
-    "page": "101-118",
-    "DOI": "10.1111/mms.00000"
+    "container-title": "Journal of Vertebrate Paleontology",
+    "volume": "29",
+    "issue": "4",
+    "page": "1289-1299",
+    "DOI": "10.1671/039.029.0423"
+  },
+  {
+    "id": "gingerich1981",
+    "type": "article-journal",
+    "title": "<i>Pakicetus <span class=\"nocase\">inachus</span></i>, a new archaeocete (Mammalia, Cetacea) from the early-middle Eocene Kuldana Formation of Kohat (Pakistan)",
+    "author": [
+      {
+        "family": "Gingerich",
+        "given": "Philip D."
+      },
+      {
+        "family": "Russell",
+        "given": "Donald E."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1981
+        ]
+      ]
+    },
+    "container-title": "Contributions from the Museum of Paleontology, University of Michigan",
+    "volume": "25",
+    "issue": "11",
+    "page": "235-246",
+    "URL": "https://deepblue.lib.umich.edu/handle/2027.42/48501"
+  },
+  {
+    "id": "gingerich1983",
+    "type": "article-journal",
+    "title": "Origin of whales in epicontinental remnant seas: New evidence from the early Eocene of Pakistan",
+    "author": [
+      {
+        "family": "Gingerich",
+        "given": "Philip D."
+      },
+      {
+        "family": "Wells",
+        "given": "Neil A."
+      },
+      {
+        "family": "Russell",
+        "given": "Donald E."
+      },
+      {
+        "family": "Shah",
+        "given": "S. M. Ibrahim"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1983
+        ]
+      ]
+    },
+    "container-title": "Science",
+    "volume": "220",
+    "issue": "4595",
+    "page": "403-406",
+    "DOI": "10.1126/science.220.4595.403"
+  },
+  {
+    "id": "madar2007",
+    "type": "article-journal",
+    "title": "The postcranial skeleton of early Eocene pakicetid cetaceans",
+    "author": [
+      {
+        "family": "Madar",
+        "given": "Sandra I."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "container-title": "Journal of Paleontology",
+    "volume": "81",
+    "issue": "1",
+    "page": "176-200",
+    "DOI": "10.1666/0022-3360(2007)81[176:TPSOEE]2.0.CO;2"
+  },
+  {
+    "id": "nmfs2023",
+    "type": "report",
+    "title": "Guidelines for preparing Stock Assessment Reports pursuant to the Marine Mammal Protection Act",
+    "author": [
+      {
+        "literal": "National Marine Fisheries Service"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          2,
+          7
+        ]
+      ]
+    },
+    "number": "NMFS Procedure 02-204-01",
+    "publisher": "U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Marine Fisheries Service",
+    "URL": "https://www.fisheries.noaa.gov/national/laws-and-policies/protected-resources-policy-directives"
+  },
+  {
+    "id": "thewissen2001",
+    "type": "article-journal",
+    "title": "Skeletons of terrestrial cetaceans and the relationship of whales to artiodactyls",
+    "author": [
+      {
+        "family": "Thewissen",
+        "given": "J. G. M."
+      },
+      {
+        "family": "Williams",
+        "given": "E. M."
+      },
+      {
+        "family": "Roe",
+        "given": "L. J."
+      },
+      {
+        "family": "Hussain",
+        "given": "S. T."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "container-title": "Nature",
+    "volume": "413",
+    "issue": "6853",
+    "page": "277-281",
+    "DOI": "10.1038/35095005"
   },
   {
     "id": "wade1998",
@@ -36,7 +184,9 @@
     ],
     "issued": {
       "date-parts": [
-        [1998]
+        [
+          1998
+        ]
       ]
     },
     "container-title": "Marine Mammal Science",
