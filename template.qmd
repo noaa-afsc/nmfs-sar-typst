@@ -1,51 +1,185 @@
 ---
-title: Stock Assessment Report for a Cetacean or Pinniped Marine Mammal (_Genus species_) 
-  in Alaska or the North Pacific Ocean. This title is especially long for demonstration
-  purposes
+title: "Harbor Seal (_Phoca vitulina_): Aleutian Islands Stock"
+subtitle: "Marine Mammal Stock Assessment Report — Example Template"
+description: "Demonstration NMFS Marine Mammal Stock Assessment Report verifying multi-format HTML and Typst PDF/UA-1 parity, authoritative NOAA Fisheries branding, and WCAG 2.1 AA accessibility."
+lang: en
 date: today
 publication-date: "2050-09-15"
-date-format: "MMMM DD, YYYY"
-format:
-  nmfs-sar-pdf-typst:
-    nmfs-region: NMFS Region
-    sar-year: 2050
-    stock-name: "All Stocks"
-    common-name: "Common Name"
-    genus-species: "Genus species"
-    linenumbering: true
-    keep-typ: false
-
+nmfs-region: "Alaska"
+sar-year: 2050
+common-name: "Harbor Seal"
+genus-species: "Phoca vitulina"
+stock-name: "Aleutian Islands Stock"
 author:
-  - name: Josh M. London
+  - name:
+      given: Josh M.
+      family: London
     email: josh.london@noaa.gov
+    orcid: 0000-0002-3647-5046
+    attributes:
+      corresponding: true
     affiliations:
-      - ref: 1
-    corresponding: true
-  - name: Brian S. Fadely
+      - ref: afsc
+  - name:
+      given: Brian S.
+      family: Fadely
     email: brian.fadely@noaa.gov
+    orcid: 0000-0001-2345-6789
+    attributes:
+      corresponding: false
     affiliations:
-      - ref: 1
+      - ref: afsc
+  - name:
+      given: Sam K.
+      family: Collaborator
+    email: sam.collaborator@example.org
+    affiliations:
+      - ref: partner
 affiliations:
-  - id: 1
-    name: Alaska Fisheries Science Center
-    department: National Marine Fisheries Service, NOAA
+  - id: afsc
+    name: NOAA Fisheries
+    department: Alaska Fisheries Science Center
+    group: Marine Mammal Laboratory
+    address: 7600 Sand Point Way NE
     city: Seattle
     region: Washington
-    country: USA      
+    country: United States
+    postal-code: 98115
+  - id: partner
+    name: Cooperative Institute for Climate, Ocean, and Ecosystem Studies
+    city: Seattle
+    region: Washington
+bibliography: references.json
+color-captions: true
+format:
+  nmfs-sar-html: default
+    # Enable interactive WCAG checks during authoring:
+    # axe:
+    #   standard: wcag21aa
+    #   best-practice: true
+  nmfs-sar-typst:
+    line-numbers: true
+    pdf-standard: [a-2a, ua-1]
 ---
 
-## Introduction
+```{r}
+#| label: setup
+#| include: false
+library(ggplot2)
+library(gt)
+library(ragg)
 
-{{< lipsum 1 >}}
+knitr::opts_chunk$set(dev = "ragg_png")
+
+theme_set(theme_minimal(base_size = 12, base_family = "Source Sans 3"))
+theme_update(
+  plot.title.position = "plot",
+  plot.caption.position = "plot",
+  panel.grid.minor = element_blank(),
+  text = element_text(color = "#181818"),
+  plot.title = element_text(color = "#003087", face = "bold"),
+  axis.title = element_text(color = "#181818"),
+  axis.text = element_text(color = "#44545F")
+)
+
+theme_sar_gt <- function(tbl) {
+  tbl |>
+    tab_options(
+      table.font.names = "Source Sans 3",
+      table.font.size = pct(85),
+      table.width = pct(100),
+      table.border.top.style = "solid",
+      table.border.top.width = px(1.5),
+      table.border.top.color = "#003087",
+      table.border.bottom.style = "solid",
+      table.border.bottom.width = px(1.5),
+      table.border.bottom.color = "#003087",
+      column_labels.border.top.style = "solid",
+      column_labels.border.top.width = px(1.5),
+      column_labels.border.top.color = "#003087",
+      column_labels.border.bottom.style = "solid",
+      column_labels.border.bottom.width = px(1),
+      column_labels.border.bottom.color = "#44545F",
+      table_body.border.top.style = "none",
+      table_body.border.bottom.style = "solid",
+      table_body.border.bottom.width = px(1.5),
+      table_body.border.bottom.color = "#003087",
+      table_body.hlines.style = "none",
+      column_labels.padding = px(6),
+      data_row.padding = px(4.5),
+      column_labels.font.weight = "bold"
+    ) |>
+    tab_style(
+      style = cell_text(color = "#00559B"),
+      locations = cells_column_labels()
+    )
+}
+```
+
+## Stock Definition and Geographic Range
+
+Harbor seals ([Phoca vitulina]{lang="la"}) inhabit coastal waters across the North Pacific Ocean from Baja California through the Bering Sea [@london2024].[^sar-note] Within Alaska waters, NOAA Fisheries recognizes twelve stocks based on genetic differentiation, movement telemetry, and biogeographic boundaries as detailed in the [NOAA Fisheries Marine Mammal Stock Assessment Reports](https://www.fisheries.noaa.gov/national/marine-mammal-protection/marine-mammal-stock-assessment-reports-region).
+
+[^sar-note]: This demonstration fixture uses simulated counts to exercise multi-format HTML and Typst PDF/UA-1 rendering, tabular numerals, accessible figures, and mathematical notation.
+
+## Population Size
+
+Aerial surveys corrected for haulout probability provide minimum population estimates ([$N_{\min}$]{alt="N sub min"}) and recent trend estimates across survey strata (@fig-trend and @tbl-abundance-estimates). Simulated counts across twelve illustrative sub-regions indicate stable to modestly increasing numbers in several eastern strata and declines in western strata.
+
+```{r}
+#| label: fig-trend
+#| fig-cap: "Simulated regional abundance indices (2015–2025) using authoritative NOAA Fisheries colors alongside redundant line-type and point-shape encodings."
+#| fig-alt: "Multi-series line and point chart comparing simulated annual abundance indices from 2015 to 2025 across three strata. Eastern stratum (solid dark NOAA blue line with circles) rises from near 120 to 155; Central stratum (dashed dark crustacean orange line with triangles) remains nearly level around 95 to 105; Western stratum (dotted dark teal line with squares) declines gradually from near 90 to 70."
+#| fig-width: 6.5
+#| fig-height: 3.7
+
+set.seed(6291)
+years <- seq.Date(as.Date("2015-01-01"), as.Date("2025-01-01"), by = "year")
+n_yr <- length(years)
+trend_df <- data.frame(
+  year = rep(years, 3),
+  stratum = factor(
+    rep(c("Eastern", "Central", "Western"), each = n_yr),
+    levels = c("Eastern", "Central", "Western")
+  ),
+  index = c(
+    round(120 * exp(0.025 * (0:(n_yr - 1)) + rnorm(n_yr, 0, 0.03)), 1),
+    round(100 * exp(0.002 * (0:(n_yr - 1)) + rnorm(n_yr, 0, 0.035)), 1),
+    round(90 * exp(-0.024 * (0:(n_yr - 1)) + rnorm(n_yr, 0, 0.03)), 1)
+  )
+)
+
+# Authoritative high-contrast NOAA-NMFS-Brand-Resources hues
+stratum_pal <- c(
+  "Eastern" = "#003087",
+  "Central" = "#853B00",
+  "Western" = "#005E5E"
+)
+
+ggplot(
+  trend_df,
+  aes(x = year, y = index, color = stratum, linetype = stratum, shape = stratum)
+) +
+  geom_line(linewidth = 0.85) +
+  geom_point(size = 2.3) +
+  scale_color_manual(values = stratum_pal) +
+  scale_linetype_manual(values = c("solid", "dashed", "dotted")) +
+  scale_shape_manual(values = c(16, 17, 15)) +
+  labs(
+    title = "Simulated Stratum Abundance Trajectories",
+    x = "Survey Year",
+    y = "Relative abundance index",
+    color = "Stratum",
+    linetype = "Stratum",
+    shape = "Stratum"
+  ) +
+  theme(legend.position = "bottom")
+```
 
 ```{r}
 #| label: tbl-abundance-estimates
-#| echo: false
-#| warning: false
-#| tbl-cap: Abundance estimates of a some seal species across different stocks
-library(tibble)
-library(gt)
-library(gtExtras)
+#| tbl-cap: "Simulated abundance estimates across illustrative harbor seal stocks verifying Source Sans 3 tabular numerals, left-aligned captions, and accessible gt table structure."
+
 abundance_estimates <- tibble::tibble(
   Stock = c(
     "Alpha",
@@ -55,133 +189,64 @@ abundance_estimates <- tibble::tibble(
     "Epsilon",
     "Zeta",
     "Eta",
-    "Theta",
-    "Iota",
-    "Kappa",
-    "Lambda",
-    "Omega"
+    "Theta"
   ),
-  Abundance2023 = c(
-    6000L,
-    150L,
-    36000L,
-    8000L,
-    19000L,
-    38000L,
-    32000L,
-    6000L,
-    11000L,
-    12000L,
-    21000L,
-    23000L
-  ),
-  StdError = c(
-    250L,
-    25L,
-    2000L,
-    1200L,
-    2100L,
-    2000L,
-    2300L,
-    875L,
-    850L,
-    850L,
-    2000L,
-    2000L
-  ),
-  Lower95CI = c(
-    5000L,
-    90L,
-    32000L,
-    6000L,
-    16000L,
-    34000L,
-    28000L,
-    4000L,
-    10000L,
-    10000L,
-    17000L,
-    20000L
-  ),
-  Upper95CI = c(
-    6000L,
-    190L,
-    40000L,
-    10000L,
-    24000L,
-    42000L,
-    38000L,
-    7000L,
-    13000L,
-    13000L,
-    25000L,
-    29000L
-  ),
-  CV = c(0.04, 0.18, 0.06, 0.15, 0.11, 0.05, 0.07, 0.14, 0.07, 0.07, 0.09, 0.1),
-  Pdecline = c(
-    0.6,
-    0.65,
-    0.42,
-    0.275,
-    0.20,
-    0.995,
-    0.4,
-    0.40,
-    0.625,
-    0.775,
-    0.65,
-    0.85
-  )
+  Abundance = c(6000L, 150L, 36000L, 8000L, 19000L, 38000L, 32000L, 6000L),
+  Lower95CI = c(5000L, 90L, 32000L, 6000L, 16000L, 34000L, 28000L, 4000L),
+  Upper95CI = c(6000L, 190L, 40000L, 10000L, 24000L, 42000L, 38000L, 7000L),
+  CV = c(0.04, 0.18, 0.06, 0.15, 0.11, 0.05, 0.07, 0.14),
+  Pdecline = c(0.60, 0.65, 0.42, 0.275, 0.20, 0.995, 0.40, 0.40)
 )
 
-my_gt_table <- gt(abundance_estimates |> dplyr::select(-StdError)) |>
+gt(abundance_estimates) |>
   cols_label(
-    Abundance2023 = "2023 Abundance",
-    Pdecline = html("Prob. of Decline<br>(2015-2023)")
+    Abundance = "Abundance",
+    Pdecline = html("Prob. of Decline<br>(2015–2023)")
   ) |>
-  fmt_number(columns = c(Abundance2023, Lower95CI, Upper95CI), decimals = 0) |>
+  fmt_integer(columns = c(Abundance, Lower95CI, Upper95CI)) |>
+  fmt_number(columns = CV, decimals = 2) |>
   fmt_percent(columns = Pdecline, decimals = 1) |>
-  cols_merge_range(
-    col_begin = Lower95CI,
-    col_end = Upper95CI
-  ) |>
+  cols_merge_range(col_begin = Lower95CI, col_end = Upper95CI) |>
   cols_label(Lower95CI = "95% Confidence Range") |>
-  gt_hulk_col_numeric(Pdecline, reverse = TRUE) |>
-  opt_table_font(font = "Roboto") |>
-  opt_row_striping() |>
-  tab_options(table.font.size = 11) |>
-  cols_width(
-    Stock ~ pct(20),
-    Pdecline ~ pct(20)
-  ) |>
-  tab_style(
-    style = cell_text(color = "dodgerblue4", size = px(12), weight = "bold"),
-    locations = cells_column_labels()
-  ) |>
-  tab_style(
-    style = cell_text(color = "black"),
-    locations = cells_body(columns = c(Stock, Abundance2023))
-  ) |>
-  tab_style(
-    style = cell_text(color = "grey50"),
-    locations = cells_body(columns = c(Lower95CI, CV))
-  )
-
-# Conditionally set the width only for HTML output
-if (knitr::is_html_output()) {
-  my_gt_table <- my_gt_table |>
-    tab_options(table.width = px(700))
-}
-
-my_gt_table
+  theme_sar_gt()
 ```
 
-## More Information
+## Potential Biological Removal
 
-**Bold Statement** {{< lipsum 1 >}}
+Following @wade1998, Potential Biological Removal ([$PBR$]{alt="P B R"}) is defined as the product of the minimum population estimate ([$N_{\min}$]{alt="N sub min"}), one-half the maximum theoretical net productivity rate ([$R_{\max}$]{alt="R sub max"}), and a recovery factor ([$F_R$]{alt="F sub R"}):
 
-{{< lipsum 1 >}}
+$$
+PBR = N_{\min} \times \frac{1}{2} R_{\max} \times F_R
+$$ {#eq-pbr alt="Potential Biological Removal equals N sub min times one half R sub max times recovery factor F sub R"}
 
-### Subheading
+In @eq-pbr, default pinniped values set [$R_{\max} = 0.12$]{alt="R sub max equals 0.12"} when stock-specific estimates are unavailable, with [$F_R$]{alt="F sub R"} selected between [$0.1$]{alt="0.1"} and [$1.0$]{alt="1.0"} according to stock status. @tbl-pbr-summary summarizes illustrative parameters rendered with `knitr::kable()` to confirm styling parity across table frameworks.
 
-{{< lipsum 3 >}}
+```{r}
+#| label: tbl-pbr-summary
+#| tbl-cap: "Illustrative Potential Biological Removal parameters rendered via `knitr::kable()` verifying booktabs rules and Source Sans 3 tabular alignment."
+
+pbr_df <- data.frame(
+  Parameter = c(
+    "Minimum population estimate",
+    "Maximum net productivity rate",
+    "Recovery factor",
+    "Calculated PBR (animals/yr)"
+  ),
+  Symbol = c("N_min", "R_max", "F_R", "PBR"),
+  Value = c("5,772", "0.12", "0.50", "173"),
+  Basis = c(
+    "20th percentile log-normal estimate",
+    "Default pinniped rate",
+    "MMPA / ESA stock status",
+    "Product via Equation 1"
+  ),
+  check.names = FALSE
+)
+
+knitr::kable(pbr_df, align = c("l", "l", "r", "l"))
+```
+
+## References Cited
+
+::: {#refs}
+:::

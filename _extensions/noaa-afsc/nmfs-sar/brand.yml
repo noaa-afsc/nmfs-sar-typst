@@ -1,0 +1,112 @@
+meta:
+  name:
+    full: National Marine Fisheries Service
+    short: NOAA Fisheries
+  link: https://fisheries.noaa.gov
+
+color:
+  palette:
+    # Authoritative NOAA Fisheries Core & Web Palette (NOAA-NMFS-Brand-Resources)
+    midnight-sky: "#001743"
+    twilight-sky: "#002364"
+    noaa-sky: "#003087"
+    navy-blend: "#004391"
+    deep-sea-blue: "#00559B"
+    medium-sea-blue: "#056FB7"
+    noaa-sea: "#0085CA"
+    light-sea-blue: "#5EB6D9"
+    pale-sea-blue: "#C6E6F0"
+    whale-gray: "#323C46"
+    shark-gray: "#44545F"
+    dove-gray: "#A5AAAF"
+    dove-gray-tint-2: "#CBCFD1"
+    gray-tint-3: "#F1F2F3"
+    body-color: "#181818"
+    gull-white: "#FFFFFF"
+
+    # Authoritative NMFS Regional / Complementary Palettes (for figures & tables)
+    dark-teal: "#005E5E"
+    fisheries-teal: "#00797F"
+    waves: "#1EBEC7"
+    pale-teal: "#90DFE3"
+
+    dark-seagrass: "#365E17"
+    seagrass: "#4B8320"
+    vivid-seagrass: "#76BC21"
+    bright-seagrass: "#B1DC6B"
+
+    dark-urchin: "#3B469A"
+    urchin: "#5761C0"
+    vivid-urchin: "#737BE6"
+    bright-urchin: "#A8B8FF"
+
+    dk-crustacean: "#853B00"
+    crustacean: "#DB6015"
+    vivid-crustacean: "#FF8400"
+    br-crustacean: "#FFAB38"
+
+    dark-coral: "#901200"
+    coral: "#B71300"
+    vivid-coral: "#DB2207"
+    bright-coral: "#FF6C57"
+
+    # WCAG 2.1 AA/AAA Semantic Aliases (verified against #FFFFFF)
+    # body-text: 17.76:1 (AAA) | heading: 11.85:1 (AAA) | caption: 7.57:1 (AAA)
+    # muted: 7.84:1 (AAA) | link: 5.30:1 (AA, underlined in prose)
+    body-text: body-color
+    heading: noaa-sky
+    caption: deep-sea-blue
+    muted: shark-gray
+    link: medium-sea-blue
+    rule: dove-gray-tint-2
+
+  background: gull-white
+  foreground: body-text
+  primary: heading
+
+logo:
+  images:
+    fisheries-logo-horiz:
+      path: assets/fisheries-logo-h.png
+      alt: NOAA Fisheries
+    fisheries-emblem-horiz:
+      path: assets/fisheries-emblem-h.png
+      alt: NOAA Fisheries
+    fisheries-corner-tall:
+      path: assets/noaa-fisheries-corner-tall.png
+      alt: NOAA Fisheries
+  small: fisheries-logo-horiz
+  medium: fisheries-logo-horiz
+  large: fisheries-emblem-horiz
+
+typography:
+  fonts:
+    - family: STIX Two Text
+      source: google
+      weight: [400, 500, 700]
+      style: [normal, italic]
+    - family: Source Sans 3
+      source: google
+      weight: [400, 500, 600, 700]
+      style: [normal, italic]
+  base:
+    family: STIX Two Text
+    weight: 400
+    line-height: 1.5
+  headings:
+    family: Source Sans 3
+    weight: 600
+    color: heading
+    line-height: 1.25
+  link:
+    color: link
+
+defaults:
+  bootstrap:
+    rules: |
+      table, .table, .gt_table {
+        font-family: "Source Sans 3", sans-serif;
+        font-size: 0.85rem;
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum" 1;
+      }

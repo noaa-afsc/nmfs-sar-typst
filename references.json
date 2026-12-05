@@ -1,0 +1,48 @@
+[
+  {
+    "id": "london2024",
+    "type": "article-journal",
+    "title": "Trends in harbor seal abundance across Alaska ecosystems",
+    "author": [
+      {
+        "family": "London",
+        "given": "Josh M."
+      },
+      {
+        "family": "McClintock",
+        "given": "Brett T."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [2024]
+      ]
+    },
+    "container-title": "Marine Mammal Science",
+    "volume": "40",
+    "issue": "2",
+    "page": "101-118",
+    "DOI": "10.1111/mms.00000"
+  },
+  {
+    "id": "wade1998",
+    "type": "article-journal",
+    "title": "Calculating limits to the allowable human-caused mortality of cetaceans and pinnipeds",
+    "author": [
+      {
+        "family": "Wade",
+        "given": "Paul R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [1998]
+      ]
+    },
+    "container-title": "Marine Mammal Science",
+    "volume": "14",
+    "issue": "1",
+    "page": "1-37",
+    "DOI": "10.1111/j.1748-7692.1998.tb00688.x"
+  }
+]

@@ -1,0 +1,52 @@
+title: NMFS Marine Mammal Stock Assessment Report
+author: Josh M. London
+version: 2.0.0
+quarto-required: ">=1.11.0"
+contributes:
+  metadata:
+    project:
+      brand: brand.yml
+  formats:
+    common:
+      date-format: "MMMM D, YYYY"
+      citeproc: true
+      number-sections: false
+      color-captions: true
+      execute:
+        echo: false
+        warning: false
+        message: false
+    html:
+      # Effective 192 DPI with Quarto's default `fig-format: retina` (2x).
+      fig-dpi: 96
+      # Keep `description` in <meta name="description"> without duplicating it in the title block.
+      hide-description: true
+      theme:
+        - brand
+        - styles/custom.scss
+      filters:
+        - path: filters/accessibility.lua
+        - path: filters/caption-style.lua
+          at: post-finalize
+      template-partials:
+        - partials/title-block.html
+        - partials/title-metadata.html
+      include-in-header:
+        - headers/mathjax-stix2.html
+    typst:
+      short-title: "PDF"
+      # Print-quality raster resolution when a raster device (e.g. ragg_png) is used.
+      fig-dpi: 300
+      mainfont: "New Computer Modern"
+      mathfont: "New Computer Modern Math"
+      line-numbers: false
+      line-number-step: 1
+      line-number-scope: document
+      show-cover-logo: true
+      filters:
+        - path: filters/accessibility.lua
+      template-partials:
+        - partials/typst-template.typ
+        - partials/typst-show.typ
+      include-in-header:
+        - headers/typst-header.typ
