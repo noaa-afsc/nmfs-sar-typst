@@ -1,15 +1,15 @@
 ---
-title: "Pakicetus: Eastern Tethys Stock"
+title: "Pakicetus: Kohat-Potwar Basin Stock"
 subtitle: "_Pakicetus inachus_ — Fictional Demonstration Template"
-description: "Fictional demonstration NMFS Marine Mammal Stock Assessment Report for the extinct Eocene archaeocete Pakicetus inachus, verifying multi-format HTML and Typst PDF/UA-1 parity, authoritative NOAA Fisheries branding, and WCAG 2.1 AA accessibility."
+description: "Fictional demonstration NMFS Marine Mammal Stock Assessment Report for the extinct Eocene archaeocete Pakicetus inachus (Kohat-Potwar Basin Stock, Tethys Sea region), verifying multi-format HTML and Typst PDF/UA-1 parity, authoritative NOAA Fisheries branding, and WCAG 2.1 AA accessibility."
 lang: en
 date: today
 publication-date: "2050-09-15"
-nmfs-region: "Tethys"
+nmfs-region: "Tethys Sea"
 sar-year: 2050
 common-name: "Pakicetus"
 genus-species: "Pakicetus inachus"
-stock-name: "Eastern Tethys Stock"
+stock-name: "Kohat-Potwar Basin Stock"
 author:
   - name:
       given: Josh M.
@@ -120,17 +120,17 @@ theme_sar_gt <- function(tbl) {
 
 Pakicetus ([_Pakicetus inachus_]{lang="la"}; family [Pakicetidae]{lang="la"}) is an extinct early-to-middle Eocene archaeocete cetacean known from fossil-bearing fluvial and marginal-marine deposits of the Kuldana Formation in northern Pakistan and the correlative Subathu Formation in northwestern India [@gingerich1981; @gingerich1983; @cooper2009].[^sar-note] Roughly wolf-sized and quadrupedal, pakicetids retained slender cursorial limbs and an artiodactyl-type double-pulley astragalus suited to terrestrial locomotion while exhibiting diagnostic cetacean cranial specializations, including a thickened involucrum of the auditory bulla, dorsally positioned orbits, and dense osteosclerotic limb bones consistent with wading and foraging in shallow freshwater channels [@thewissen2001; @madar2007].
 
-For the purposes of this demonstration template, the Eastern Tethys stock is delineated across the seasonal river systems, ephemeral floodplains, and shallow epicontinental margins bordering the shrinking eastern Tethys Sea during the early Eocene [@gingerich1983]. Although congeneric and sympatric pakicetid taxa such as [_Pakicetus attocki_]{lang="la"}, [_Nalacetus_]{lang="la"}, and [_Ichthyolestes_]{lang="la"} co-occur across Kuldana Formation localities [@cooper2009], stock boundaries in this fictional example are defined solely to illustrate standard [NOAA Fisheries Marine Mammal Stock Assessment Report](https://www.fisheries.noaa.gov/national/marine-mammal-protection/marine-mammal-stock-assessment-reports-region) formatting under @nmfs2023.
+For the purposes of this demonstration template, the **Kohat-Potwar Basin Stock** in the Tethys Sea region is delineated across the seasonal river systems, ephemeral floodplains, and shallow marginal-marine channels of the Kuldana Formation in northern Pakistan [@gingerich1983], separate from the neighboring Subathu-Tethys Margin Stock recognized along the correlative Subathu Formation in northwestern India. Although congeneric and sympatric pakicetid taxa such as [_Pakicetus attocki_]{lang="la"}, [_Nalacetus_]{lang="la"}, and [_Ichthyolestes_]{lang="la"} co-occur across Kuldana Formation localities [@cooper2009], stock boundaries in this fictional example are defined solely to illustrate standard [NOAA Fisheries Marine Mammal Stock Assessment Report](https://www.fisheries.noaa.gov/national/marine-mammal-protection/marine-mammal-stock-assessment-reports-region) formatting under @nmfs2023.
 
 [^sar-note]: **Demonstration notice:** This document is a fictional template built around an extinct Eocene archaeocete (~50 Ma) and simulated counts. It is not an official or authoritative NOAA Fisheries Stock Assessment Report; it exists strictly to demonstrate and verify multi-format HTML and Typst PDF/UA-1 rendering, tabular numerals, accessible figures, and mathematical notation.
 
 ## Population Size
 
-Because [_Pakicetus inachus_]{lang="la"} has been extinct for approximately 48 million years, no contemporary abundance surveys exist. To illustrate standard SAR reporting elements, @tbl-abundance-estimates and @fig-trend present simulated abundance estimates and relative abundance trajectories across illustrative paleogeographic survey strata named after fossil-bearing localities of the Kuldana and Subathu formations [@gingerich1981; @cooper2009].
+Because [_Pakicetus inachus_]{lang="la"} has been extinct for approximately 48 million years, no contemporary abundance surveys exist. To illustrate standard SAR reporting elements, @tbl-abundance-estimates and @fig-trend present simulated abundance estimates and relative abundance trajectories across illustrative paleogeographic survey strata named after fossil-bearing localities of the Kuldana Formation within the Kohat-Potwar Basin [@gingerich1981; @cooper2009].
 
 ```{r}
 #| label: tbl-abundance-estimates
-#| tbl-cap: "Simulated abundance estimates across illustrative Eastern Tethys survey sub-areas for _Pakicetus inachus_ (demonstration data only), verifying Source Sans 3 tabular numerals, left-aligned captions, and accessible gt table structure."
+#| tbl-cap: "Simulated abundance estimates across illustrative Kohat-Potwar Basin survey sub-areas for _Pakicetus inachus_ (demonstration data only), verifying Source Sans 3 tabular numerals, left-aligned captions, and accessible gt table structure."
 
 abundance_estimates <- tibble::tibble(
   `Survey Sub-Area` = c(
@@ -139,7 +139,7 @@ abundance_estimates <- tibble::tibble(
     "Kala Chitta Hills",
     "Ganda Kas",
     "Jhalar",
-    "Subathu Margin"
+    "Lammidhan"
   ),
   Abundance = c(2450L, 1820L, 3180L, 1940L, 1260L, 1750L),
   Lower95CI = c(1980L, 1340L, 2560L, 1410L, 860L, 1280L),
@@ -169,16 +169,16 @@ $$
 N_{\min} = \frac{N}{\exp\left(z \sqrt{\ln\left(1 + CV(N)^2\right)}\right)}
 $$ {#eq-nmin alt="N sub min equals N divided by the exponential of z times the square root of the natural log of 1 plus C V of N squared"}
 
-where [$z = 0.842$]{alt="z equals 0.842"} is the standard normal variate corresponding to the 20th percentile. Summing the simulated sub-area estimates in @tbl-abundance-estimates yields an illustrative stock-wide abundance of [$N$]{alt="N"} = 12,400 with an illustrative pooled [$CV(N)$]{alt="C V of N"} = 0.14, giving [$N_{\min}$]{alt="N sub min"} = 11,027 individuals via @eq-nmin.
+where [$z = 0.842$]{alt="z equals 0.842"} is the standard normal variate corresponding to the 20th percentile. Summing the simulated sub-area estimates in @tbl-abundance-estimates yields an illustrative stock-wide abundance of [$N$]{alt="N"} = 12,400 with an illustrative pooled [$CV(N)$]{alt="C V of N"} = 0.14, giving [$N_{\min}$]{alt="N sub min"} = 11,027 individuals for the Kohat-Potwar Basin Stock via @eq-nmin.
 
 ### Current Population Trend
 
-Simulated annual indices from 2040 through 2050 (@fig-trend) illustrate diverging trajectories across three regional strata: an increasing fluvial index in the Kohat Basin, a stable marginal index in the Kala Chitta Hills, and a declining coastal index along the Subathu Margin. In reality, pakicetid lineages transitioned into more fully aquatic early Eocene–middle Eocene archaeocetes as epicontinental seaways shifted across the Tethys margin [@gingerich1983; @thewissen2001].
+Simulated annual indices from 2040 through 2050 (@fig-trend) illustrate diverging trajectories across three Kohat-Potwar Basin strata: an increasing fluvial index in the Kohat Basin, a stable marginal index in the Kala Chitta Hills, and a declining floodplain index across the southern Potwar Basin. In reality, pakicetid lineages transitioned into more fully aquatic early Eocene–middle Eocene archaeocetes as epicontinental seaways shifted across the Tethys Sea margin [@gingerich1983; @thewissen2001].
 
 ```{r}
 #| label: fig-trend
-#| fig-cap: "Simulated regional abundance indices (2040–2050) for _Pakicetus inachus_ (demonstration data only) using authoritative NOAA Fisheries colors alongside redundant line-type and point-shape encodings."
-#| fig-alt: "Multi-series line and point chart comparing simulated annual abundance indices from 2040 to 2050 across three Eastern Tethys strata. Kohat Fluvial (solid dark NOAA blue line with circles) rises from near 120 to 155; Kala Chitta Margin (dashed dark crustacean orange line with triangles) remains nearly level around 95 to 105; Subathu Coastal (dotted dark teal line with squares) declines gradually from near 90 to 70."
+#| fig-cap: "Simulated regional abundance indices (2040–2050) for the Kohat-Potwar Basin Stock of _Pakicetus inachus_ (demonstration data only) using authoritative NOAA Fisheries colors alongside redundant line-type and point-shape encodings."
+#| fig-alt: "Multi-series line and point chart comparing simulated annual abundance indices from 2040 to 2050 across three Kohat-Potwar Basin strata. Kohat Fluvial (solid dark NOAA blue line with circles) rises from near 120 to 155; Kala Chitta Margin (dashed dark crustacean orange line with triangles) remains nearly level around 95 to 105; Potwar Floodplain (dotted dark teal line with squares) declines gradually from near 90 to 70."
 #| fig-width: 6.5
 #| fig-height: 3.7
 
@@ -189,10 +189,10 @@ trend_df <- data.frame(
   year = rep(years, 3),
   stratum = factor(
     rep(
-      c("Kohat Fluvial", "Kala Chitta Margin", "Subathu Coastal"),
+      c("Kohat Fluvial", "Kala Chitta Margin", "Potwar Floodplain"),
       each = n_yr
     ),
-    levels = c("Kohat Fluvial", "Kala Chitta Margin", "Subathu Coastal")
+    levels = c("Kohat Fluvial", "Kala Chitta Margin", "Potwar Floodplain")
   ),
   index = c(
     round(120 * exp(0.025 * (0:(n_yr - 1)) + rnorm(n_yr, 0, 0.03)), 1),
@@ -205,7 +205,7 @@ trend_df <- data.frame(
 stratum_pal <- c(
   "Kohat Fluvial" = "#003087",
   "Kala Chitta Margin" = "#853B00",
-  "Subathu Coastal" = "#005E5E"
+  "Potwar Floodplain" = "#005E5E"
 )
 
 ggplot(
@@ -218,7 +218,7 @@ ggplot(
   scale_linetype_manual(values = c("solid", "dashed", "dotted")) +
   scale_shape_manual(values = c(16, 17, 15)) +
   labs(
-    title = "Simulated Eastern Tethys Stratum Abundance Trajectories",
+    title = "Simulated Kohat-Potwar Basin Stratum Abundance Trajectories",
     x = "Simulated Survey Year",
     y = "Relative abundance index",
     color = "Stratum",
@@ -240,11 +240,11 @@ $$
 PBR = N_{\min} \times \frac{1}{2} R_{\max} \times F_R
 $$ {#eq-pbr alt="Potential Biological Removal equals N sub min times one half R sub max times recovery factor F sub R"}
 
-In @eq-pbr, [$F_R$]{alt="F sub R"} is selected between [$0.1$]{alt="0.1"} and [$1.0$]{alt="1.0"} according to stock status under the Marine Mammal Protection Act (MMPA) and Endangered Species Act (ESA) [@nmfs2023]. Using the default recovery factor for a stock of unknown status ([$F_R = 0.50$]{alt="F sub R equals 0.50"}), @tbl-pbr-summary summarizes the illustrative parameters rendered with `knitr::kable()` to confirm styling parity across table frameworks.
+In @eq-pbr, [$F_R$]{alt="F sub R"} is selected between [$0.1$]{alt="0.1"} and [$1.0$]{alt="1.0"} according to stock status under the Marine Mammal Protection Act (MMPA) and Endangered Species Act (ESA) [@nmfs2023]. Using the default recovery factor for a stock of unknown status ([$F_R = 0.50$]{alt="F sub R equals 0.50"}), @tbl-pbr-summary summarizes the illustrative parameters for the Kohat-Potwar Basin Stock, rendered with `knitr::kable()` to confirm styling parity across table frameworks.
 
 ```{r}
 #| label: tbl-pbr-summary
-#| tbl-cap: "Illustrative Potential Biological Removal parameters for _Pakicetus inachus_ (demonstration data only) rendered via `knitr::kable()` verifying booktabs rules and Source Sans 3 tabular alignment."
+#| tbl-cap: "Illustrative Potential Biological Removal parameters for the Kohat-Potwar Basin Stock of _Pakicetus inachus_ (demonstration data only) rendered via `knitr::kable()` verifying booktabs rules and Source Sans 3 tabular alignment."
 #| tbl-colwidths: [35, 14, 15, 36]
 
 n_best <- sum(abundance_estimates$Abundance)
@@ -286,11 +286,11 @@ No commercial fisheries, vessel strikes, or other anthropogenic sources of morta
 
 ## Status of Stock
 
-[_Pakicetus inachus_]{lang="la"} is not listed as threatened or endangered under the ESA, nor is it designated as depleted under the MMPA—principally because it is an extinct Eocene fossil taxon. Within the simulated framework of this template, estimated human-caused mortality (0 animals/yr) does not exceed the illustrative [$PBR$]{alt="P B R"} of 110 animals/yr (@tbl-pbr-summary), so the hypothetical Eastern Tethys stock would be classified as non-strategic under @nmfs2023.
+[_Pakicetus inachus_]{lang="la"} is not listed as threatened or endangered under the ESA, nor is it designated as depleted under the MMPA—principally because it is an extinct Eocene fossil taxon. Within the simulated framework of this template, estimated human-caused mortality (0 animals/yr) does not exceed the illustrative [$PBR$]{alt="P B R"} of 110 animals/yr (@tbl-pbr-summary), so the hypothetical Kohat-Potwar Basin Stock would be classified as non-strategic under @nmfs2023.
 
 ## Habitat Concerns
 
-Sedimentological and isotopic reconstructions of the Kuldana Formation indicate that pakicetids depended on seasonal freshwater rivers, ephemeral floodplains, and shallow coastal margins along the eastern Tethys Sea [@gingerich1983; @madar2007]. Progressive tectonic closure of the Tethys Ocean during the India–Asia continental collision ultimately eliminated these early Eocene epicontinental habitats, coinciding with the evolutionary radiation of more pelagic middle Eocene archaeocetes [@gingerich1983; @cooper2009].
+Sedimentological and isotopic reconstructions of the Kuldana Formation indicate that pakicetids in the Kohat-Potwar Basin depended on seasonal freshwater rivers, ephemeral floodplains, and shallow coastal margins along the Tethys Sea [@gingerich1983; @madar2007]. Progressive tectonic closure of the Tethys Sea during the India–Asia continental collision ultimately eliminated these early Eocene epicontinental habitats, coinciding with the evolutionary radiation of more pelagic middle Eocene archaeocetes [@gingerich1983; @cooper2009].
 
 ## References Cited
 

@@ -51,8 +51,8 @@ For multi-stock SAR repositories (modeled on `noaa-afsc/nmfs-sar-template-repo`)
 project:
   type: website
   render:
-    - pakicetus-stockA/pakicetus-stockA.qmd
-    - pakicetus-stockB/pakicetus-stockB.qmd
+    - pakicetus-kohat-potwar/pakicetus-kohat-potwar.qmd
+    - pakicetus-subathu-tethys/pakicetus-subathu-tethys.qmd
 
 brand: _extensions/noaa-afsc/nmfs-sar/brand.yml
 
@@ -60,10 +60,10 @@ website:
   title: "Marine Mammal Stock Assessment Reports"
   navbar:
     left:
-      - file: pakicetus-stockA/pakicetus-stockA.qmd
-        text: Pakicetus - Stock A
-      - file: pakicetus-stockB/pakicetus-stockB.qmd
-        text: Pakicetus - Stock B
+      - file: pakicetus-kohat-potwar/pakicetus-kohat-potwar.qmd
+        text: Pakicetus - Kohat-Potwar Basin Stock
+      - file: pakicetus-subathu-tethys/pakicetus-subathu-tethys.qmd
+        text: Pakicetus - Subathu-Tethys Margin Stock
 
 format:
   nmfs-sar-html:
@@ -74,15 +74,15 @@ Then configure each stock `.qmd` to render both HTML (website page) and Typst PD
 
 ```yaml
 ---
-title: "Pakicetus (_Pakicetus inachus_): Eastern Tethys Stock"
+title: "Pakicetus (_Pakicetus inachus_): Kohat-Potwar Basin Stock"
 subtitle: "Marine Mammal Stock Assessment Report — Fictional Demonstration Template"
 date: today
 publication-date: "2050-09-15"
-nmfs-region: "Tethys"
+nmfs-region: "Tethys Sea"
 sar-year: 2050
 common-name: "Pakicetus"
 genus-species: "Pakicetus inachus"
-stock-name: "Eastern Tethys Stock"
+stock-name: "Kohat-Potwar Basin Stock"
 format:
   nmfs-sar-html: default
   nmfs-sar-typst:

@@ -235,15 +235,8 @@
     block(width: 100%, inset: (left: cover-left-inset, top: cover-top-inset, bottom: 0em))[
       #set par(justify: false)
 
-      #if nmfs-region != none or sar-year != none or stock-name != none {
-        let cover-eyebrow-parts = (
-          "Marine Mammal Stock Assessment Report",
-          ..(
-            if nmfs-region != none or sar-year != none {
-              ((nmfs-region, sar-year).filter(x => x != none and not empty(x)).join(" "),)
-            } else { () }
-          ),
-        )
+      #{
+        let region-year = (nmfs-region, sar-year).filter(x => x != none and not empty(x))
         block(width: 100%, above: 0em, below: 0.75em)[
           #set text(
             size: fontsize * 0.85,
@@ -251,7 +244,11 @@
             fill: caption-color,
             ..if heading-family != none { (font: heading-family) } else { (:) },
           )
-          #cover-eyebrow-parts.join(" — ")#if stock-name != none and not empty(stock-name) [ · #stock-name]
+          #if region-year.len() > 0 {
+            [Marine Mammal Stock Assessment Report — #region-year.join([ ])]
+          } else {
+            [Marine Mammal Stock Assessment Report]
+          }
         ]
       }
 

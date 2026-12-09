@@ -4,9 +4,8 @@
         <img class="sar-standalone-logo" src="$sar-html-logo$" alt="NOAA Fisheries" />
     </div>
     $endif$
-    $if(nmfs-region)$<p class="sar-eyebrow">Marine Mammal Stock Assessment Report &mdash; $nmfs-region$$if(sar-year)$
-        $sar-year$$endif$$if(stock-name)$ &middot; $stock-name$$endif$</p>$elseif(sar-year)$<p class="sar-eyebrow">
-        Marine Mammal Stock Assessment Report &mdash; $sar-year$$if(stock-name)$ &middot; $stock-name$$endif$</p>$endif$
+    <p class="sar-eyebrow">Marine Mammal Stock Assessment Report$if(nmfs-region)$ &mdash; $nmfs-region$$if(sar-year)$
+        $sar-year$$endif$$elseif(sar-year)$ &mdash; $sar-year$$endif$</p>
     <div class="quarto-title">
         $if(title)$
         <h1 class="title">$title$</h1>
