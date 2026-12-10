@@ -1,0 +1,31 @@
+title: NMFS SAR PDF (Legacy Alias)
+author: Josh M. London
+version: 2.0.0
+quarto-required: ">=1.11.0"
+contributes:
+  formats:
+    common:
+      date-format: "MMMM D, YYYY"
+      citeproc: true
+      number-sections: false
+      color-captions: true
+      execute:
+        echo: false
+        warning: false
+        message: false
+    typst:
+      short-title: "PDF"
+      fig-dpi: 300
+      mainfont: "New Computer Modern"
+      mathfont: "New Computer Modern Math"
+      line-numbers: false
+      line-number-step: 1
+      line-number-scope: document
+      show-cover-logo: true
+      filters:
+        - path: ../nmfs-sar/filters/accessibility.lua
+      template-partials:
+        - ../nmfs-sar/partials/typst-template.typ
+        - ../nmfs-sar/partials/typst-show.typ
+      include-in-header:
+        - ../nmfs-sar/headers/typst-header.typ

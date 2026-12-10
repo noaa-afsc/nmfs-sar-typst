@@ -1,0 +1,427 @@
+/*-- scss:defaults --*/
+
+$font-size-root: 18.5px;
+$h1-font-size: 1.75rem;
+$h2-font-size: 1.35rem;
+$h3-font-size: 1.125rem;
+$h4-font-size: 1rem;
+$h5-font-size: 0.95rem;
+$h6-font-size: 0.9rem;
+
+/* Quarto 1.11 two-tone keyboard focus ring (WCAG 2.4.7 / 2.4.11) */
+$focus-ring-outer-color: #003087 !default;
+$focus-ring-inner-color: #ffffff !default;
+$focus-ring-outline-width: 2px !default;
+$focus-ring-outline-offset: 2px !default;
+
+/* Website navbar defaults: crisp white surface with NOAA Dark Blue foreground */
+$navbar-bg: #FFFFFF !default;
+$navbar-fg: #003087 !default;
+
+/*-- scss:rules --*/
+
+/* Standalone upper-left NOAA Fisheries logo; hidden automatically when a
+   Quarto website navbar already displays the upper-left brand logo. */
+.sar-standalone-brand {
+    margin-bottom: 1rem;
+}
+
+.sar-standalone-logo {
+    height: 2.75rem;
+    width: auto;
+    display: block;
+}
+
+body:has(#quarto-header .navbar) .sar-standalone-brand {
+    display: none;
+}
+
+.sar-eyebrow {
+    font-family: $headings-font-family;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--brand-caption, #00559B);
+    margin-top: 0;
+    margin-bottom: 0.4rem;
+}
+
+/* Quarto website navbar, sidebar/TOC, and footer compatibility */
+header#quarto-header .navbar {
+    font-family: $headings-font-family;
+    background-color: var(--brand-gull-white, #FFFFFF);
+    border-bottom: 2px solid var(--brand-heading, #003087);
+}
+
+header#quarto-header .navbar-brand,
+header#quarto-header .nav-link,
+header#quarto-header .quarto-navigation-tool {
+    color: var(--brand-heading, #003087);
+}
+
+header#quarto-header .nav-link:hover,
+header#quarto-header .nav-link:focus-visible,
+header#quarto-header .nav-link.active {
+    color: var(--brand-link, #056FB7);
+}
+
+header#quarto-header .navbar-logo {
+    max-height: 2.35rem;
+    width: auto;
+}
+
+.sidebar,
+#TOC,
+.quarto-alternate-formats {
+    font-family: $headings-font-family;
+}
+
+.sidebar nav[role="doc-toc"] ul>li>a.active,
+.sidebar nav[role="doc-toc"] ul>li>ul>li>a.active {
+    border-left-color: var(--brand-heading, #003087);
+    color: var(--brand-heading, #003087) !important;
+    font-weight: 600;
+}
+
+.sidebar nav[role="doc-toc"] ul>li>a:hover,
+.quarto-alternate-formats a:hover {
+    color: var(--brand-link, #056FB7) !important;
+}
+
+.nav-footer {
+    font-family: $headings-font-family;
+    font-size: 0.85rem;
+    color: var(--brand-muted, #44545F);
+    border-top: 1px solid var(--brand-rule, #CBCFD1);
+}
+
+/* Document title and subtitle optical adjustments (parity with jml-preprint) */
+#title-block-header .quarto-title h1.title {
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+}
+
+#title-block-header .quarto-title p.subtitle {
+    font-family: $headings-font-family;
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--brand-muted, #44545F);
+    margin-top: 0.35rem;
+}
+
+/* Override Quarto's default 2-column grid on the title-meta block.
+   Must match the theme's selector specificity
+   (#title-block-header.quarto-title-block.default .quarto-title-meta). */
+#title-block-header.quarto-title-block.default .quarto-title-meta {
+    display: block;
+    border-top: 1px solid var(--brand-rule, #CBCFD1);
+    border-bottom: 1px solid var(--brand-rule, #CBCFD1);
+    padding: 0.75rem 0;
+    margin-bottom: 2rem;
+}
+
+#title-block-header.quarto-title-block.default .quarto-title-meta:has(+ .abstract),
+#title-block-header.quarto-title-block.default .quarto-title-meta:has(+ .keywords) {
+    margin-bottom: 1.25rem;
+}
+
+/* Inline author list */
+.custom-author-row {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    color: var(--brand-body-text, #181818);
+}
+
+.author-indices sup {
+    color: var(--brand-muted, #44545F);
+    font-weight: 400;
+    padding-left: 1px;
+}
+
+/* Stacked affiliations list */
+.custom-affiliation-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--brand-muted, #44545F);
+}
+
+.affiliation-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3em;
+    margin-bottom: 0.25rem;
+}
+
+.affiliation-number {
+    flex: 0 0 auto;
+}
+
+.affiliation-number sup {
+    font-weight: bold;
+    color: var(--brand-link, #056FB7);
+}
+
+/* ORCID badge after author names */
+.orcid-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 2px;
+    vertical-align: baseline;
+    margin-left: 0.12em;
+    text-decoration: none;
+}
+
+.orcid-icon {
+    width: 0.85em;
+    height: 0.85em;
+}
+
+/* Dagger marking corresponding authors */
+.corresponding-marker {
+    color: var(--brand-muted, #44545F);
+    padding-left: 1px;
+}
+
+/* Footnote-style corresponding author line */
+.corresponding-note {
+    margin-top: 0.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--brand-muted, #44545F);
+}
+
+.corresponding-note:not(:has(.corr-email)) {
+    display: none;
+}
+
+#title-block-header.quarto-title-block.default .corresponding-note a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    text-decoration-thickness: 0.08em;
+}
+
+/* Insert ", " between corresponding emails without a template-side
+   trailing separator */
+.corr-email+.corr-email::before {
+    content: ", ";
+}
+
+/* Right-aligned publication and render dates at the bottom of the author block */
+.render-date {
+    margin-top: 0.25rem;
+    font-size: 0.88rem;
+    text-align: right;
+    color: var(--brand-muted, #44545F);
+}
+
+/* Optional abstract and keywords blocks (omitted unless supplied) */
+#title-block-header.quarto-title-block.default .abstract {
+    margin-top: 0;
+    margin-bottom: 0.85rem;
+}
+
+#title-block-header.quarto-title-block.default .abstract:last-child {
+    margin-bottom: 2rem;
+}
+
+#title-block-header.quarto-title-block.default .abstract .block-title {
+    font-family: $headings-font-family;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--brand-heading, #003087);
+    opacity: 1;
+    text-transform: none;
+    margin-top: 0;
+    margin-bottom: 0.35rem;
+}
+
+#title-block-header.quarto-title-block.default .abstract>p {
+    font-size: 0.92rem;
+}
+
+#title-block-header.quarto-title-block.default .keywords {
+    margin-top: 0;
+    margin-bottom: 2rem;
+    font-size: 0.88rem;
+    color: var(--brand-muted, #44545F);
+}
+
+#title-block-header.quarto-title-block.default .keywords>p {
+    font-size: inherit;
+    margin-bottom: 0;
+}
+
+#title-block-header.quarto-title-block.default .keywords .keywords-label {
+    font-family: $headings-font-family;
+    font-weight: 600;
+    color: var(--brand-heading, #003087);
+    margin-right: 0.25em;
+}
+
+/* Ragged-right alignment and flush-left block paragraphs in HTML */
+#quarto-document-content p,
+#quarto-document-content li,
+.quarto-float-caption,
+figcaption,
+caption {
+    text-align: left;
+}
+
+/* Crisp link underline for WCAG 1.4.1 non-color distinction in body prose */
+#quarto-document-content a:not(.anchorjs-link):not(.orcid-link):not(.footnote-ref):not(.footnote-back) {
+    text-underline-offset: 0.15em;
+    text-decoration-thickness: 0.08em;
+}
+
+/* Ensure footnote/appendix sections and backlinks maintain full WCAG AA contrast */
+#quarto-appendix.default section>*:not(a),
+#quarto-document-content a.footnote-back {
+    opacity: 1;
+}
+
+#quarto-document-content a.footnote-back {
+    color: var(--brand-link, #056FB7);
+}
+
+/* Figure/table captions: matches the Typst template's caption styling
+   using brand palette caption color and heading font family */
+.quarto-float-caption,
+figcaption,
+caption {
+    color: var(--brand-caption, #00559B);
+    font-family: $headings-font-family;
+    font-size: 0.9rem;
+}
+
+.sar-caption-label {
+    color: var(--brand-caption, #00559B);
+    font-weight: 700;
+}
+
+/* Hybrid caption mode (`color-captions: false`): muted color for caption
+   prose while preserving the bold brand-colored label prefix */
+.quarto-float-caption.sar-caption-hybrid,
+figcaption.sar-caption-hybrid,
+caption.sar-caption-hybrid {
+    color: var(--brand-muted, #44545F);
+}
+
+/* Ensure HTML table captions stay left-aligned */
+figure.quarto-float-tbl>figcaption.quarto-float-caption {
+    text-align: left !important;
+}
+
+/* Mirrors the Typst template's spacing around the whole figure/table:
+   2em after bottom-captioned figures and 2em before top-captioned tables. */
+figure.quarto-float-fig {
+    margin-bottom: 2em;
+}
+
+figure:has(.quarto-float-caption-top) {
+    margin-top: 2em;
+}
+
+/* Remove Quarto's default horizontal rule under level-2 headings
+   to match the Typst template, and apply scholarly heading spacing. */
+h2,
+.h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+#quarto-document-content h2,
+#quarto-document-content .h2 {
+    margin-top: 1.8em;
+    margin-bottom: 0.5em;
+}
+
+#quarto-document-content h3,
+#quarto-document-content .h3 {
+    margin-top: 1.4em;
+    margin-bottom: 0.4em;
+}
+
+#quarto-document-content h4,
+#quarto-document-content .h4 {
+    font-weight: 500;
+    font-style: italic;
+    margin-top: 1.2em;
+    margin-bottom: 0.35em;
+}
+
+/* Match monospace x-height to STIX Two Text body copy (mirroring Typst's 0.8em
+   raw text scaling); `pre code` keeps higher-specificity `font-size: inherit`. */
+code {
+    font-size: 0.8em;
+}
+
+/* Suppress Bootstrap zebra striping and unify font size across gt and non-gt tables */
+table.table {
+    font-size: 0.85rem;
+    --bs-table-striped-bg: transparent;
+    --bs-table-bg: transparent;
+}
+
+/* Booktabs-style three-line tables for non-gt tables (kable, Markdown pipe tables) */
+table.table:not(.gt_table) {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1.5px solid var(--brand-heading, #003087);
+    border-bottom: 1.5px solid var(--brand-heading, #003087);
+}
+
+table.table:not(.gt_table)>thead>tr>th {
+    color: var(--brand-caption, #00559B);
+    font-weight: bold;
+    border-top: none;
+    border-bottom: 1px solid var(--brand-muted, #44545F);
+    padding: 6px 5px;
+    vertical-align: bottom;
+}
+
+table.table:not(.gt_table)>tbody>tr>td {
+    border-top: none;
+    border-bottom: none;
+    padding: 4.5px 5px;
+}
+
+/* Delegate horizontal scrolling of gt tables to Quarto's keyboard-accessible
+   `.cell-output-display` wrapper (managed by Quarto 1.11 scrollable-regions.js)
+   so mobile reflow at 320px satisfies WCAG 2.1.1 without an unfocusable inner
+   scroll container. */
+.cell-output-display>div:has(> .gt_table) {
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+}
+
+/* Preserve structural borders in Windows High Contrast / forced-colors mode */
+@media (forced-colors: active) {
+    #title-block-header.quarto-title-block.default .quarto-title-meta {
+        border-top: 1px solid CanvasText;
+        border-bottom: 1px solid CanvasText;
+    }
+
+    header#quarto-header .navbar {
+        border-bottom: 2px solid CanvasText;
+    }
+
+    .nav-footer {
+        border-top: 1px solid CanvasText;
+    }
+
+    table.table:not(.gt_table) {
+        border-top: 1.5px solid CanvasText;
+        border-bottom: 1.5px solid CanvasText;
+    }
+
+    table.table:not(.gt_table)>thead>tr>th {
+        border-bottom: 1px solid CanvasText;
+    }
+}

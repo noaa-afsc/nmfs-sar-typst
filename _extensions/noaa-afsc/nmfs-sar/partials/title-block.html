@@ -1,0 +1,38 @@
+<header id="title-block-header" class="quarto-title-block default">
+    $if(sar-html-logo)$
+    <div class="sar-standalone-brand">
+        <img class="sar-standalone-logo" src="$sar-html-logo$" alt="NOAA Fisheries" />
+    </div>
+    $endif$
+    <p class="sar-eyebrow">Marine Mammal Stock Assessment Report$if(nmfs-region)$ &mdash; $nmfs-region$$if(sar-year)$
+        $sar-year$$endif$$elseif(sar-year)$ &mdash; $sar-year$$endif$</p>
+    <div class="quarto-title">
+        $if(title)$
+        <h1 class="title">$title$</h1>
+        $endif$
+        $if(subtitle)$
+        <p class="subtitle lead">$subtitle$</p>
+        $endif$
+        $if(categories)$
+        $if(quarto-template-params.title-block-categories)$
+        <div class="quarto-categories">
+            $for(categories)$
+            <div class="quarto-category">$categories$</div>
+            $endfor$
+        </div>
+        $endif$
+        $endif$
+    </div>
+
+    $if(hide-description)$
+    $elseif(description)$
+    <div>
+        <div class="description">
+            $description$
+        </div>
+    </div>
+    $endif$
+
+    $title-metadata.html()$
+
+</header>
